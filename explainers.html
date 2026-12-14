@@ -9,46 +9,71 @@ const data=Object.hasOwn(selected,chosen)?selected[chosen]:selected.quality;
 const $=x=>document.getElementById(x);
 if(isEn){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title='SDM · Animated Explainer';const back=document.querySelector('main > a');back.href='en.html';back.textContent='← Back to the lab';document.querySelector('header .eyebrow').textContent='SDM 2026 · Animated Explainer · Teaching example';document.querySelector('.progress').setAttribute('aria-label','Explainer progress');$('prev').textContent='Previous';$('next').textContent='Next';$('restart').textContent='Restart';}
 const tracks={"quality":{"url":"https://resource2.heygen.ai/text_to_speech/a53d3b32f1184b018c0d902530312349/f264d09b4320461b9873abbe9283b505/id=fb0f1213b50b426a952608c57ff09b41.wav","length":69.8798,"starts":[0,10.9,23.5,37.8,50.1,61]},"testing":{"url":"https://resource2.heygen.ai/text_to_speech/a53d3b32f1184b018c0d902530312349/f264d09b4320461b9873abbe9283b505/id=3ba02055063a4abda3097e24ce4b45d4.wav","length":61.92185941043084,"starts":[0,12.364,22.775,31.366,40.006,51.373]},"levels":{"url":"https://resource2.heygen.ai/text_to_speech/a53d3b32f1184b018c0d902530312349/f264d09b4320461b9873abbe9283b505/id=4072b03fd28e4bc7992a75e5774f4e32.wav","length":70.87662131519275,"starts":[0,13.991,24.759,34.359,43.548,56.326]}}, transcripts={"quality":{"en":["A student books an appointment at a clinic. The requirement says the confirmation must display the appointment time. The booking succeeds, and the confirmation shows the correct time. Is that enough to call the software high quality?","When we compare the result with the specified requirement, we evaluate conformance to requirements. This is an aspect of Verification. In our example, the requirement to display the time is satisfied.","But when the student arrives on campus, they do not know which room to go to. The confirmation meets the written requirement, yet that requirement omits information the user needs.","Through Validation, we examine whether the product is suitable for its intended use. Here, we want to know whether students can not only book an appointment, but also reach the correct location.","Quality includes additional attributes: functional correctness, usability, performance, and more. Each attribute requires evidence appropriate to what we want to evaluate.","The conclusion is that conformance to requirements matters, but is insufficient when requirements are incomplete. Software quality requires attention to both requirements and user needs."],"he":["סטודנט מזמין תור במרפאה. הדרישה קובעת שהאישור חייב להציג את שעת התור. ההזמנה מצליחה והאישור מציג את השעה הנכונה. האם זה מספיק כדי לומר שהתוכנה איכותית?","כאשר משווים את התוצאה לדרישה שהוגדרה, בוחנים עמידה בדרישות. זהו היבט של Verification. בדוגמה שלנו הדרישה להציג את השעה מתקיימת.","אבל כשהסטודנט מגיע לקמפוס, הוא אינו יודע לאיזה חדר להגיע. האישור עומד בדרישה הכתובה, אך הדרישה אינה כוללת מידע שהמשתמש צריך.","באמצעות Validation בוחנים האם המוצר מתאים לשימוש המיועד. כאן נרצה לדעת אם הסטודנטים יכולים לא רק להזמין תור אלא גם להגיע למקום הנכון.","איכות כוללת מאפיינים נוספים: Functional Correctness, שימושיות, ביצועים ועוד. לכל מאפיין נדרשות ראיות המתאימות למה שרוצים להעריך.","עמידה בדרישות חשובה, אך אינה מספיקה כאשר הדרישות אינן שלמות. איכות תוכנה מחייבת התייחסות לדרישות ולצורכי המשתמש."]},"testing":{"en":["Suppose an available appointment may be booked from nine in the morning until just before five in the afternoon. Choose an input, such as ten o'clock, and determine in advance that the expected result is approval.","Now execute the software and collect the actual result. Distinguish the expected result, derived from the requirement, from the result the software actually returns.","In this case, the results match, so the test passes. We learned that the system behaved as expected under the particular conditions tested.","Now try a boundary case. According to the requirement, booking at five is not allowed. We expect rejection, but the software returns approval.","The test failed and revealed behavior that does not match the requirement. We can now document the failure and investigate its cause. Investigating and fixing the defect are part of debugging.","The first test passed, yet another test exposed a defect. Tests provide evidence about the cases tested; they do not prove that the system contains no defects."],"he":["נניח שאפשר להזמין תור פנוי משעה תשע בבוקר ועד לפני חמש אחר הצהריים. בוחרים קלט, למשל עשר בבוקר, וקובעים מראש שהתוצאה הצפויה היא אישור.","כעת מריצים את התוכנה ואוספים את התוצאה בפועל. מבחינים בין התוצאה הצפויה, הנגזרת מהדרישה, לבין מה שהתוכנה מחזירה בפועל.","במקרה זה התוצאות תואמות, ולכן הבדיקה עוברת. למדנו שהמערכת התנהגה כמצופה בתנאים המסוימים שנבדקו.","עכשיו ננסה מקרה גבול. לפי הדרישה אי אפשר להזמין תור בחמש. אנו מצפים לדחייה, אבל התוכנה מחזירה אישור.","הבדיקה נכשלה וחשפה התנהגות שאינה תואמת את הדרישה. אפשר לתעד את הכשל ולחקור את מקורו. חקירת הפגם ותיקונו הם חלק מ־Debugging.","הבדיקה הראשונה עברה, אך בדיקה נוספת חשפה פגם. בדיקות מספקות ראיות לגבי המקרים שנבדקו; הן אינן מוכיחות שאין פגמים במערכת."]},"levels":{"en":["Our appointment system consists of a user interface, a booking component, and a messaging component. When designing a test, ask two separate questions: which part are we testing, and what do we want to evaluate?","Unit testing focuses on an isolated unit. For example, test whether the availability function returns the correct value for a specific input, without running the entire system.","Integration testing checks interactions between components. For example, does the booking component pass the correct appointment time to the messaging component?","System testing examines the complete system. Acceptance testing evaluates suitability for acceptance criteria and business or user needs.","Test type answers a different question. Functional testing evaluates whether operations behave according to requirements. Non-functional testing examines quality attributes, such as performance and usability.","We can combine level and type. Testing cancellation in the complete system is both System and Functional. Measuring response times of that same system is System and Non-functional. These are two dimensions of a test."],"he":["מערכת התורים כוללת ממשק משתמש, רכיב הזמנות ורכיב הודעות. בתכנון בדיקה שואלים שתי שאלות נפרדות: איזה חלק בודקים, ומה רוצים להעריך?","Unit Testing מתמקדת ביחידה מבודדת. למשל, בודקים האם פונקציית הזמינות מחזירה ערך נכון עבור קלט מסוים, בלי להריץ את כל המערכת.","Integration Testing בודקת אינטראקציות בין רכיבים. למשל, האם רכיב ההזמנות מעביר את שעת התור הנכונה לרכיב ההודעות?","System Testing בודקת את המערכת השלמה. Acceptance Testing מעריכה התאמה לקריטריוני קבלה ולצרכים העסקיים או לצורכי המשתמשים.","סוג הבדיקה עונה על שאלה אחרת. Functional Testing בודקת האם פעולות מתבצעות בהתאם לדרישות. Non-functional Testing בודקת מאפייני איכות כמו ביצועים ושימושיות.","אפשר לשלב סוג ורמה. בדיקת ביטול תור במערכת השלמה היא System ו־Functional. מדידת זמני התגובה של אותה מערכת היא System ו־Non-functional. אלו שני ממדים של בדיקה."]}};
-const track=Object.hasOwn(tracks,chosen)?tracks[chosen]:null, audio=$('narration');
-let total=track?track.length:data.frames.length*15;
-const starts=track?track.starts:data.frames.map((_,i)=>i*15);
-let silentFallback=false, captionsOn=true, speechMode=!track, speechToken=0; const speechSupported='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-if(track){
-  audio.src=track.url;
-  $('mute').hidden=false;$('captionsToggle').hidden=false;
-  $('mute').textContent=isEn?'🔊 Mute':'🔊 השתקה';
-  $('captionsToggle').textContent=isEn?'CC On':'כתוביות: פועל';
-  $('captionsToggle').setAttribute('aria-pressed','true');
-  
-}
-if(!track){$('captionsToggle').hidden=false;$('captionsToggle').textContent=isEn?'CC On':'כתוביות: פועל';$('captionsToggle').setAttribute('aria-pressed','true')}
-function sceneAt(t){let i=0;while(i+1<starts.length&&t>=starts[i+1])i++;return i;}
-let elapsed=0,playing=false,last=0,frame=-1,raf=0;
+const topic=Object.hasOwn(selected,chosen)?chosen:'quality';
+const track=Object.hasOwn(tracks,topic)?tracks[topic]:null, audio=$('narration');
+const T=(en,he)=>isEn?en:he;
+const supportsSpeech='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const starts=track?track.starts:data.frames.map((_,i)=>i);
+let total=track?track.length:data.frames.length, frame=0, playing=false, pending=false, token=0, raf=0, mode=track?'recorded':'speech', captionsOn=true, muted=false;
+let utterance=null;
+const englishAI=[
+"Here is a fictional example. We ask an AI to write a function that approves an appointment only when the hour is an integer from nine inclusive to seventeen exclusive, and the slot is available. These are three conditions that the function must satisfy.",
+"The proposed code checks the time range and whether the appointment is available. But look carefully at the upper boundary and at the requirement that the hour must be an integer. Is each condition actually implemented?",
+"All three proposed tests pass. Ten is allowed, eight is too early, and the appointment at twelve is occupied. These tests give us evidence about three specific cases, but they do not cover every requirement.",
+"Design an independent test. Choose a boundary value, or an hour that is not a whole number. Determine the expected result from the specification before looking at the output of the code. This is how a test can reveal a missing condition.",
+"The fact that the AI wrote both the implementation and the tests does not establish their correctness. The two may share the same mistaken interpretation. Review the specification, expected results and the selected inputs independently.",
+"Now return to the simulator. Find an input that should be rejected, but is accepted by the proposed code. Use the requirement to justify the expected result. This is the evidence you need before trusting the implementation."
+];
+const hebrewAI=[
+"דוגמה מומצאת: ביקשנו מ־AI לכתוב פונקציה שמאשרת הזמנה רק כאשר השעה היא מספר שלם מ־9 כולל ועד 17 לא כולל, והתור פנוי. הפונקציה חייבת לעמוד בשלושת התנאים האלה.",
+"הקוד המוצע בודק את טווח השעות ואת זמינות התור. אבל שימו לב לגבול העליון ולדרישה שהשעה תהיה מספר שלם. האם כל תנאי באמת ממומש?",
+"כל שלוש הבדיקות המוצעות עברו. השעה 10 מותרת, 8 מוקדמת מדי והתור ב־12 תפוס. אלה ראיות לגבי שלושה מקרים מסוימים בלבד; לא כל הדרישות נבדקו.",
+"תכננו בדיקה עצמאית. בחרו ערך גבול או שעה שאינה מספר שלם. קבעו את התוצאה הצפויה מתוך המפרט לפני שבודקים את פלט הקוד. כך אפשר לחשוף תנאי חסר.",
+"העובדה שה־AI כתב גם את הקוד וגם את הבדיקות אינה מוכיחה שהם נכונים. שניהם עלולים לשקף אותה פרשנות שגויה. בחנו באופן עצמאי את המפרט, הצפי והקלטים שנבחרו.",
+"כעת חזרו לסימולטור. מצאו קלט שאמור להידחות אך הקוד המוצע מקבל אותו. נמקו את התוצאה הצפויה לפי הדרישה. זו הראיה שנחוצה לפני שמסתמכים על המימוש."
+];
+const spoken=track?transcripts[topic].en:englishAI;
+const visible=track?transcripts[topic][isEn?'en':'he']:(isEn?englishAI:hebrewAI);
 $('title').textContent=data.title;$('sub').textContent=data.sub;
-function fmt(n){return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
-function render(){let i=sceneAt(elapsed);if(i!==frame){frame=i;const [heading,caption,cards]=data.frames[i];$('heading').textContent=heading;$('caption').textContent=track?transcripts[chosen][isEn?'en':'he'][i]:caption;$('caption').hidden=!captionsOn;$('visual').replaceChildren();for(const [label,value,cls] of cards){const card=document.createElement('div');card.className='card '+cls;const b=document.createElement('b'),v=document.createElement('span');b.textContent=label;v.textContent=value;v.dir='auto';card.append(b,v);$('visual').append(card)}$('scene').classList.remove('scene');void $('scene').offsetWidth;$('scene').classList.add('scene')}
-const pct=Math.round(elapsed/total*100);$('bar').style.width=pct+'%';document.querySelector('.progress').setAttribute('aria-valuenow',pct);$('counter').textContent=isEn?'Step '+(i+1)+' of '+data.frames.length:'שלב '+(i+1)+' מתוך '+data.frames.length;$('time').textContent=fmt(elapsed)+' / '+fmt(total);$('prev').disabled=i===0;$('next').disabled=i===data.frames.length-1;$('play').textContent=isEn?(playing?'Ⅱ Pause':elapsed>=total?'▶ Replay':'▶ Play'):(playing?'Ⅱ עצירה':elapsed>=total?'▶ צפייה חוזרת':'▶ הפעלה')}
-function tick(now){if(!playing||speechMode)return;elapsed=track&&!silentFallback?Math.min(total,audio.currentTime):Math.min(total,elapsed+(now-last)/1000);last=now;if(elapsed>=total){playing=false;audio.pause()}render();if(playing)raf=requestAnimationFrame(tick)}
-function stop(){playing=false;speechToken++;if(speechSupported)window.speechSynthesis.cancel();cancelAnimationFrame(raf);if(track&&!silentFallback&&!speechMode){elapsed=audio.currentTime;audio.pause()}render()}
-function seek(t){stop();elapsed=Math.max(0,Math.min(total,t));if(track&&!silentFallback&&!speechMode){try{audio.currentTime=elapsed}catch(e){}}render()}
-function audioUnavailable(){silentFallback=true;speechMode=true;playing=false;cancelAnimationFrame(raf);audio.pause();$('audioStatus').textContent='';render()}
-function speakScene(){
- if(!playing)return;
- if(!speechSupported){playing=false;$('audioStatus').textContent=isEn?'Speech is unavailable in this browser. Use the step controls to read the explanation.':'הקראה אינה זמינה בדפדפן זה. אפשר לקרוא את ההסבר ולעבור בין השלבים.';render();return}
- const token=++speechToken, i=sceneAt(elapsed);
- const msg=new SpeechSynthesisUtterance(track?transcripts[chosen].en[i]:englishContent[chosen==='ai'?'ai':'quality'].frames[i][1]);
- msg.lang='en-US';msg.rate=0.92;
- const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang==='en-US'&&!v.localService)||voices.find(v=>v.lang==='en-US')||voices.find(v=>v.lang.startsWith('en'));if(voice)msg.voice=voice;
- msg.onend=()=>{if(token!==speechToken||!playing)return;if(i+1<starts.length){elapsed=starts[i+1];render();speakScene()}else{elapsed=total;playing=false;render()}};
- msg.onerror=()=>{if(token!==speechToken||!playing)return;playing=false;$('audioStatus').textContent=isEn?'Speech is unavailable. Continue with the step controls.':'ההקראה אינה זמינה. אפשר להמשיך בעזרת כפתורי המעבר.';render()};
- speechSynthesis.speak(msg);
+if(track)audio.src=track.url;
+$('mute').hidden=false;$('captionsToggle').hidden=false;
+$('mute').textContent=T('🔊 Mute','🔊 השתקה');
+$('captionsToggle').textContent=T('CC On','כתוביות: פועל');$('captionsToggle').setAttribute('aria-pressed','true');
+function status(msg){$('audioStatus').textContent=msg}
+function sceneAt(t){let i=0;while(i+1<starts.length&&t>=starts[i+1])i++;return i}
+let lastDraw=-1;
+function draw(force=false){
+ const [heading,caption,cards]=data.frames[frame];
+ if(force||lastDraw!==frame){lastDraw=frame;$('heading').textContent=heading;$('caption').textContent=visible[frame]||caption;$('visual').replaceChildren();
+ for(const [label,value,cls] of cards){const card=document.createElement('div');card.className='card '+cls;const b=document.createElement('b'),v=document.createElement('span');b.textContent=label;v.textContent=value;v.dir='auto';card.append(b,v);$('visual').append(card)}
+ $('scene').classList.remove('scene');void $('scene').offsetWidth;$('scene').classList.add('scene')}
+ $('caption').hidden=!captionsOn;
+ const pct=Math.round((frame+1)/data.frames.length*100);$('bar').style.width=pct+'%';document.querySelector('.progress').setAttribute('aria-valuenow',pct);$('counter').textContent=T('Step '+(frame+1)+' of '+data.frames.length,'שלב '+(frame+1)+' מתוך '+data.frames.length);
+ $('prev').disabled=frame===0;$('next').disabled=frame===data.frames.length-1;
+ $('play').textContent=(playing||pending)?T('Ⅱ Pause','Ⅱ עצירה'):T('▶ Play','▶ הפעלה');
 }
-audio.addEventListener('error',audioUnavailable);audio.addEventListener('ended',()=>{elapsed=total;playing=false;cancelAnimationFrame(raf);render()});
-$('play').onclick=async()=>{if(playing){stop();return}if(elapsed>=total)seek(0);if(track&&!silentFallback&&!speechMode){try{audio.currentTime=elapsed;await audio.play()}catch(e){audioUnavailable()}}playing=true;last=performance.now();render();if(speechMode)speakScene();else raf=requestAnimationFrame(tick)};
-$('prev').onclick=()=>seek(starts[Math.max(0,frame-1)]);
-$('next').onclick=()=>seek(starts[Math.min(starts.length-1,frame+1)]);
-$('restart').onclick=()=>seek(0);
-$('mute').onclick=()=>{audio.muted=!audio.muted;$('mute').textContent=audio.muted?(isEn?'🔇 Unmute':'🔇 הפעלת קול'):(isEn?'🔊 Mute':'🔊 השתקה')};
-$('captionsToggle').onclick=()=>{captionsOn=!captionsOn;$('caption').hidden=!captionsOn;$('captionsToggle').setAttribute('aria-pressed',String(captionsOn));$('captionsToggle').textContent=isEn?(captionsOn?'CC On':'CC Off'):(captionsOn?'כתוביות: פועל':'כתוביות: כבוי')};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});render();
+function stop(){token++;pending=false;playing=false;cancelAnimationFrame(raf);audio.pause();if(supportsSpeech)speechSynthesis.cancel();utterance=null;draw()}
+function seek(i){stop();frame=Math.max(0,Math.min(data.frames.length-1,i));if(track&&mode==='recorded'){try{audio.currentTime=starts[frame]}catch(e){}}draw(true)}
+function tick(){if(!playing||mode!=='recorded')return;frame=sceneAt(audio.currentTime);draw();raf=requestAnimationFrame(tick)}
+function speech(){
+ if(!playing)return;
+ if(!supportsSpeech){playing=false;status(T('Read the explanation or use the step controls.','אפשר לקרוא את ההסבר ולעבור בין השלבים.'));draw();return}
+ if(muted){const current=token;setTimeout(()=>{if(current!==token||!playing)return;if(frame+1<data.frames.length){frame++;draw();speech()}else{playing=false;draw()}},Math.max(5000,spoken[frame].length*55));return}
+ const current=token,u=new SpeechSynthesisUtterance(spoken[frame]);utterance=u;u.lang='en-US';u.rate=.93;
+ const voices=speechSynthesis.getVoices(),voice=voices.find(v=>v.lang==='en-US'&&!v.localService)||voices.find(v=>v.lang==='en-US')||voices.find(v=>v.lang.startsWith('en'));if(voice)u.voice=voice;
+ u.onend=()=>{if(current!==token||!playing)return;if(frame+1<data.frames.length){frame++;draw();speech()}else{playing=false;draw()}};
+ u.onerror=()=>{if(current!==token)return;playing=false;status(T('Audio is unavailable. Continue using the step controls.','הקול אינו זמין. אפשר להמשיך בעזרת כפתורי המעבר.'));draw()};
+ speechSynthesis.speak(u);
+}
+function fallback(){audio.pause();cancelAnimationFrame(raf);mode='speech';pending=false}
+audio.addEventListener('ended',()=>{if(mode==='recorded'){playing=false;frame=data.frames.length-1;cancelAnimationFrame(raf);draw()}});
+audio.addEventListener('error',()=>{if(mode!=='recorded')return;const active=playing;fallback();if(active)speech()});
+$('play').onclick=async()=>{if(playing||pending){stop();return}status('');const current=++token;
+ if(mode==='recorded'){pending=true;draw();try{audio.currentTime=starts[frame];await audio.play();if(current!==token){audio.pause();return}if(mode==='recorded'){pending=false;playing=true;draw();tick();return}}catch(e){if(current!==token)return;fallback()}}
+ if(current!==token)return;pending=false;playing=true;draw();speech();
+};
+$('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);$('restart').onclick=()=>seek(0);
+$('mute').onclick=()=>{muted=!muted;audio.muted=muted;$('mute').textContent=muted?T('🔇 Unmute','🔇 הפעלת קול'):T('🔊 Mute','🔊 השתקה');if(mode==='speech'&&playing){token++;if(supportsSpeech)speechSynthesis.cancel();speech()}};
+$('captionsToggle').onclick=()=>{captionsOn=!captionsOn;$('captionsToggle').setAttribute('aria-pressed',String(captionsOn));$('captionsToggle').textContent=captionsOn?T('CC On','כתוביות: פועל'):T('CC Off','כתוביות: כבוי');draw()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});draw(true);
 </script></html>
