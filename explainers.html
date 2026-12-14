@@ -12,7 +12,7 @@ const tracks={"quality":{"url":"https://resource2.heygen.ai/text_to_speech/a53d3
 const track=Object.hasOwn(tracks,chosen)?tracks[chosen]:null, audio=$('narration');
 let total=track?track.length:data.frames.length*15;
 const starts=track?track.starts:data.frames.map((_,i)=>i*15);
-let silentFallback=false, captionsOn=true;
+let silentFallback=false, captionsOn=true, speechMode=!track, speechToken=0; const speechSupported='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 if(track){
   audio.src=track.url;
   $('mute').hidden=false;$('captionsToggle').hidden=false;
@@ -21,18 +21,30 @@ if(track){
   $('captionsToggle').setAttribute('aria-pressed','true');
   
 }
+if(!track){$('captionsToggle').hidden=false;$('captionsToggle').textContent=isEn?'CC On':'כתוביות: פועל';$('captionsToggle').setAttribute('aria-pressed','true')}
 function sceneAt(t){let i=0;while(i+1<starts.length&&t>=starts[i+1])i++;return i;}
 let elapsed=0,playing=false,last=0,frame=-1,raf=0;
 $('title').textContent=data.title;$('sub').textContent=data.sub;
 function fmt(n){return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
 function render(){let i=sceneAt(elapsed);if(i!==frame){frame=i;const [heading,caption,cards]=data.frames[i];$('heading').textContent=heading;$('caption').textContent=track?transcripts[chosen][isEn?'en':'he'][i]:caption;$('caption').hidden=!captionsOn;$('visual').replaceChildren();for(const [label,value,cls] of cards){const card=document.createElement('div');card.className='card '+cls;const b=document.createElement('b'),v=document.createElement('span');b.textContent=label;v.textContent=value;v.dir='auto';card.append(b,v);$('visual').append(card)}$('scene').classList.remove('scene');void $('scene').offsetWidth;$('scene').classList.add('scene')}
 const pct=Math.round(elapsed/total*100);$('bar').style.width=pct+'%';document.querySelector('.progress').setAttribute('aria-valuenow',pct);$('counter').textContent=isEn?'Step '+(i+1)+' of '+data.frames.length:'שלב '+(i+1)+' מתוך '+data.frames.length;$('time').textContent=fmt(elapsed)+' / '+fmt(total);$('prev').disabled=i===0;$('next').disabled=i===data.frames.length-1;$('play').textContent=isEn?(playing?'Ⅱ Pause':elapsed>=total?'▶ Replay':'▶ Play'):(playing?'Ⅱ עצירה':elapsed>=total?'▶ צפייה חוזרת':'▶ הפעלה')}
-function tick(now){if(!playing)return;elapsed=track&&!silentFallback?Math.min(total,audio.currentTime):Math.min(total,elapsed+(now-last)/1000);last=now;if(elapsed>=total){playing=false;audio.pause()}render();if(playing)raf=requestAnimationFrame(tick)}
-function stop(){playing=false;cancelAnimationFrame(raf);if(track&&!silentFallback){elapsed=audio.currentTime;audio.pause()}render()}
-function seek(t){stop();elapsed=Math.max(0,Math.min(total,t));if(track&&!silentFallback){try{audio.currentTime=elapsed}catch(e){}}render()}
-function audioUnavailable(){silentFallback=true;playing=false;cancelAnimationFrame(raf);$('audioStatus').textContent=isEn?'Audio could not be loaded. You can still play the animation silently or use the step controls.':'לא ניתן לטעון את הקריינות. אפשר להמשיך לצפות בהמחשה ללא קול או לעבור בין השלבים.';render()}
+function tick(now){if(!playing||speechMode)return;elapsed=track&&!silentFallback?Math.min(total,audio.currentTime):Math.min(total,elapsed+(now-last)/1000);last=now;if(elapsed>=total){playing=false;audio.pause()}render();if(playing)raf=requestAnimationFrame(tick)}
+function stop(){playing=false;speechToken++;if(speechSupported)window.speechSynthesis.cancel();cancelAnimationFrame(raf);if(track&&!silentFallback&&!speechMode){elapsed=audio.currentTime;audio.pause()}render()}
+function seek(t){stop();elapsed=Math.max(0,Math.min(total,t));if(track&&!silentFallback&&!speechMode){try{audio.currentTime=elapsed}catch(e){}}render()}
+function audioUnavailable(){silentFallback=true;speechMode=true;playing=false;cancelAnimationFrame(raf);audio.pause();$('audioStatus').textContent='';render()}
+function speakScene(){
+ if(!playing)return;
+ if(!speechSupported){playing=false;$('audioStatus').textContent=isEn?'Speech is unavailable in this browser. Use the step controls to read the explanation.':'הקראה אינה זמינה בדפדפן זה. אפשר לקרוא את ההסבר ולעבור בין השלבים.';render();return}
+ const token=++speechToken, i=sceneAt(elapsed);
+ const msg=new SpeechSynthesisUtterance(track?transcripts[chosen].en[i]:englishContent[chosen==='ai'?'ai':'quality'].frames[i][1]);
+ msg.lang='en-US';msg.rate=0.92;
+ const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang==='en-US'&&!v.localService)||voices.find(v=>v.lang==='en-US')||voices.find(v=>v.lang.startsWith('en'));if(voice)msg.voice=voice;
+ msg.onend=()=>{if(token!==speechToken||!playing)return;if(i+1<starts.length){elapsed=starts[i+1];render();speakScene()}else{elapsed=total;playing=false;render()}};
+ msg.onerror=()=>{if(token!==speechToken||!playing)return;playing=false;$('audioStatus').textContent=isEn?'Speech is unavailable. Continue with the step controls.':'ההקראה אינה זמינה. אפשר להמשיך בעזרת כפתורי המעבר.';render()};
+ speechSynthesis.speak(msg);
+}
 audio.addEventListener('error',audioUnavailable);audio.addEventListener('ended',()=>{elapsed=total;playing=false;cancelAnimationFrame(raf);render()});
-$('play').onclick=async()=>{if(playing){stop();return}if(elapsed>=total)seek(0);if(track&&!silentFallback){try{audio.currentTime=elapsed;await audio.play()}catch(e){audioUnavailable();return}}playing=true;last=performance.now();render();raf=requestAnimationFrame(tick)};
+$('play').onclick=async()=>{if(playing){stop();return}if(elapsed>=total)seek(0);if(track&&!silentFallback&&!speechMode){try{audio.currentTime=elapsed;await audio.play()}catch(e){audioUnavailable()}}playing=true;last=performance.now();render();if(speechMode)speakScene();else raf=requestAnimationFrame(tick)};
 $('prev').onclick=()=>seek(starts[Math.max(0,frame-1)]);
 $('next').onclick=()=>seek(starts[Math.min(starts.length-1,frame+1)]);
 $('restart').onclick=()=>seek(0);
