@@ -32,7 +32,18 @@ function actualAI(hour,free){return hour>=9&&hour<=17&&free;}
 function simStats(){const valid=state.logs.filter(x=>x.exp===x.spec);const unique=new Set(valid.map(x=>x.h+'-'+x.a));const bugs=new Set(valid.filter(x=>x.spec!==x.actual).map(x=>x.h==='17:00'?'closing':'busy'));return {count:unique.size,bugs:bugs.size};}
 function drawLogs(){const body=$('simLog');body.replaceChildren();state.logs.slice(-15).forEach(x=>{const tr=create('tr');[x.h+' · '+(x.a==='free'?'Available':'Occupied'),label(x.exp),label(x.actual),x.exp!==x.spec?'Incorrect expectation':x.exp===x.actual?'Pass':'Fail'].forEach(v=>tr.append(create('td',v)));body.append(tr);});const st=simStats();$('simCount').textContent=`Distinct cases with correct expectations: ${st.count}/4 minimum · Distinct defects found: ${st.bugs}/2`+(state.logs.length>15?' · Showing the last 15 runs':'');}
 $('simForm').addEventListener('submit',e=>{e.preventDefault();const h=$('hour').value,a=$('avail').value,exp=$('expected').value;if(!exp)return;const n=Number(h.split(':')[0]),s=spec(n,a==='free')?'yes':'no',act=actualSim(n,a==='free')?'yes':'no';state.logs.push({h,a,exp,spec:s,actual:act});if(exp!==s)feedback($('simFeedback'),`The system ${label(act)} the booking. Your expected result does not match the specification: the booking should be ${label(s)}. Correct the expectation and run again.`,false);else if(act!==s)feedback($('simFeedback'),`Fail — you found a failure! The specification requires the booking to be ${label(s)}, but it was ${label(act)}. ${n===17?'17:00 is outside opening hours.':'16:00 is occupied, so booking should not be approved.'}`,true);else feedback($('simFeedback'),`Pass — the actual result matches the expectation (${label(act)}). This is evidence about this case only.`,true);drawLogs();refresh();});
-function showAIRun(){if(state.aiRan)feedback($('aiRunFeedback'),'3 out of 3 tests passed: (10,true) → true; (8,true) → false; (12,false) → false. Now look for a condition the tests did not cover.',true);}
+function runOriginalAITests(implementation=actualAI){
+  const tests=[[10,true,true],[8,true,false],[12,false,false]];
+  return tests.map(([hour,free,expected])=>{const actual=implementation(hour,free);return {hour,free,expected,actual,passed:actual===expected};});
+}
+function showAIRun(){
+  if(!state.aiRan)return;
+  const results=runOriginalAITests();
+  const passed=results.filter(test=>test.passed).length;
+  const details=results.map(({hour,free,expected,actual,passed})=>`(${hour}, ${free}): expected=${expected}, actual=${actual} — ${passed?"Pass":"Fail"}`).join("; ");
+  const summary=`${passed} out of ${results.length} tests passed. ${details}. ${passed===results.length?"Now look for a condition the tests did not cover.":"Investigate why the tests failed."}`;
+  feedback($('aiRunFeedback'),summary,passed===results.length);
+}
 $('runAI').addEventListener('click',()=>{state.aiRan=true;showAIRun();refresh();});
 $('aiForm').addEventListener('submit',e=>{e.preventDefault();const h=$('aiHour').valueAsNumber,free=$('aiFree').value==='true',ex=$('aiExpected').value;if(!Number.isFinite(h)||!ex)return;const exp=ex==='true',s=spec(h,free),actual=actualAI(h,free);if(exp!==s)feedback($('aiFeedback'),`The expectation does not match the requirement. The specification requires ${s}. Actual result: ${actual}.`,false);else if(actual!==s){const b=h===17?'boundary':'fraction';if(!state.aiBugs.includes(b))state.aiBugs.push(b);feedback($('aiFeedback'),`Fail! You expected ${s}, but received ${actual}. ${b==='boundary'?'The upper boundary is wrong: 17 is not allowed.':'The code does not verify that the hour is an integer.'}`,true);}else feedback($('aiFeedback'),`Pass — result ${actual} matches the requirement for this case. Try an input that reveals a defect.`,true);refresh();});
 function allCorrect(group){return questions[group].every(([id,,,correct])=>state.answers[id]===correct);}
